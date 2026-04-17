@@ -1,0 +1,19 @@
+/* Root Variables for Fiery Dark Theme */
+:root {
+    --primary-bg: #0b0500;
+    --primary-gradient: linear-gradient(135deg, #0b0500 0%, #1a0800 100%);
+    --secondary-gradient: linear-gradient(135deg, #ff4500 0%, #ff8c00 100%);
+    --accent-gradient: linear-gradient(var(--angle), #ff1a1a, #ff6a00, #ffcc00);
+    --light-bg: rgba(26, 8, 0, 0.6);
+    --glass-bg: rgba(255, 69, 0, 0.05);
+    --glass-border: rgba(255, 69, 0, 0.2);
+    --dark-text: #fff3e6;
+    --light-text: #ffcca6;
+    --neon-glow: 0 0 10px #ff4500, 0 0 20px #ff4500, 0 0 40px #ff8c00;
+    --shadow-light: 0 5px 15px rgba(255, 69, 0, 0.2);
+    --shadow-medium: 0 10px 30px rgba(255, 69, 0, 0.3);
+    --shadow-heavy: 0 15px 40px rgba(255, 69, 0, 0.5);
+    --border-radius: 20px;
+    --transition-speed: 0.4s;
+    --angle: 0deg;
+}

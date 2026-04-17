@@ -1,0 +1,112 @@
+/* Base Styles & Global Resets */
+@property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotate-gradient {
+    0% { --angle: 0deg; }
+    100% { --angle: 360deg; }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', 'Trebuchet MS', sans-serif;
+    line-height: 1.6;
+    color: var(--light-text);
+    background: var(--primary-bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    /* Animated fiery background */
+    background-image: radial-gradient(circle at 50% 10%, rgba(255, 69, 0, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 10% 80%, rgba(255, 140, 0, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.03"/></svg>');
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Typography elements */
+h1 {
+    font-size: 3.5rem;
+    margin: 25px 0 15px;
+    background: var(--accent-gradient);
+    animation: rotate-gradient 3s linear infinite;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    display: inline-block;
+    text-shadow: var(--shadow-light);
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: var(--accent-gradient);
+    animation: rotate-gradient 3s linear infinite;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(255, 69, 0, 0.8);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-gradient);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-gradient);
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .section {
+        box-shadow: none !important;
+        background: white !important;
+        border: 1px solid #ddd !important;
+    }
+
+    header, .contact-links, .social-icons, .animate-on-scroll {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .skill-tag, .tech-badge {
+        background: #f0f0f0 !important;
+        color: #333 !important;
+    }
+}
